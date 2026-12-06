@@ -5,6 +5,7 @@ const logger = require('./middlewares/logger');
 const errorHandler = require('./middlewares/errorHandler');
 
 const librosRoutes = require('./routes/libros.routes');
+const prestamosRoutes = require('./routes/prestamos.routes');
 
 const app = express();
 
@@ -12,7 +13,7 @@ const app = express();
 app.use(logger);
 app.use(express.json());
 
-// Ruta de prueba del servidor
+// Ruta de comprobacion del servidor
 app.get('/', (req, res) => {
     res.status(200).json({
         mensaje: 'API REST de Biblioteca Digital',
@@ -23,7 +24,8 @@ app.get('/', (req, res) => {
 // Rutas de libros
 app.use('/api/libros', librosRoutes);
 
-// Las rutas de prestamos se agregaran posteriormente.
+// Rutas de prestamos
+app.use('/api/prestamos', prestamosRoutes);
 
 // Manejo de rutas inexistentes
 app.use((req, res) => {

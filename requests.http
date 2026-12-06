@@ -1,0 +1,137 @@
+@base = http://localhost:3000/api
+
+### 1. Crear primer libro - 201
+POST {{base}}/libros
+Content-Type: application/json
+
+{
+    "titulo": "El Aleph",
+    "autor": "Jorge Luis Borges",
+    "anio": 1949,
+    "isbn": "111"
+}
+
+### 2. Listar todos los libros - 200
+GET {{base}}/libros
+
+### 3. Consultar libro por ID - 200
+GET {{base}}/libros/1
+
+### 4. Filtrar libros por autor - 200
+GET {{base}}/libros?autor=Borges
+
+### 5. Crear libro sin autor - 400
+POST {{base}}/libros
+Content-Type: application/json
+
+{
+    "titulo": "Libro sin autor"
+}
+
+### 6. Registrar ISBN duplicado - 409
+POST {{base}}/libros
+Content-Type: application/json
+
+{
+    "titulo": "Otro libro",
+    "autor": "Otro autor",
+    "isbn": "111"
+}
+
+### 7. Consultar libro inexistente - 404
+GET {{base}}/libros/9999
+
+### 8. Actualizar libro - 200
+PUT {{base}}/libros/1
+Content-Type: application/json
+
+{
+    "titulo": "El Aleph - Edicion especial",
+    "autor": "Jorge Luis Borges",
+    "anio": 1949,
+    "isbn": "111"
+}
+
+### 9. Crear segundo libro - 201
+POST {{base}}/libros
+Content-Type: application/json
+
+{
+    "titulo": "Cien anos de soledad",
+    "autor": "Gabriel Garcia Marquez",
+    "anio": 1967,
+    "isbn": "222"
+}
+
+### 10. Eliminar segundo libro - 204
+DELETE {{base}}/libros/3
+
+### 11. Verificar eliminacion - 404
+GET {{base}}/libros/3
+
+### 12. Listar libros restantes - 200
+GET {{base}}/libros
+
+
+
+### 13. Listar prestamos - 200
+GET {{base}}/prestamos
+
+### 14. Registrar prestamo - 201
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{
+    "libro_id": 1,
+    "nombre_usuario": "Ana"
+}
+
+### 15. Comprobar disponibilidad del libro - 200
+GET {{base}}/libros/1
+
+### 16. Intentar prestar un libro no disponible - 409
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{
+    "libro_id": 1,
+    "nombre_usuario": "Carlos"
+}
+
+### 17. Registrar prestamo sin usuario - 400
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{
+    "libro_id": 1
+}
+
+### 18. Prestar un libro inexistente - 404
+POST {{base}}/prestamos
+Content-Type: application/json
+
+{
+    "libro_id": 9999,
+    "nombre_usuario": "Ana"
+}
+
+### 19. Listar prestamos registrados - 200
+GET {{base}}/prestamos
+
+### 20. Eliminar libro con prestamos - 409
+DELETE {{base}}/libros/1
+
+### 21. Registrar devolucion - 200
+PUT {{base}}/prestamos/1/devolver
+
+### 22. Comprobar libro disponible nuevamente - 200
+GET {{base}}/libros/1
+
+### 23. Intentar devolver dos veces - 409
+PUT {{base}}/prestamos/1/devolver
+
+### 24. Devolver prestamo inexistente - 404
+PUT {{base}}/prestamos/9999/devolver
+
+### 25. Consultar historial de prestamos - 200
+GET {{base}}/prestamos
