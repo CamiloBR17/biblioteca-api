@@ -1,4 +1,6 @@
 const express = require('express');
+require('./config/db');
+
 const logger = require('./middlewares/logger');
 const errorHandler = require('./middlewares/errorHandler');
 
