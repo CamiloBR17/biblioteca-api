@@ -4,6 +4,8 @@ require('./config/db');
 const logger = require('./middlewares/logger');
 const errorHandler = require('./middlewares/errorHandler');
 
+const librosRoutes = require('./routes/libros.routes');
+
 const app = express();
 
 // Middlewares globales
@@ -18,8 +20,10 @@ app.get('/', (req, res) => {
     });
 });
 
-// Rutas de libros y prestamos
-// Se agregaran en las siguientes etapas.
+// Rutas de libros
+app.use('/api/libros', librosRoutes);
+
+// Las rutas de prestamos se agregaran posteriormente.
 
 // Manejo de rutas inexistentes
 app.use((req, res) => {
