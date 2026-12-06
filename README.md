@@ -99,14 +99,10 @@ biblioteca-api/
 
 ### 6.1. Clonar el repositorio
 
-Desde la página del repositorio en GitHub, seleccionar
-Code y copiar su dirección HTTPS.
-
-Ejecutar git clone seguido de la dirección copiada.
-
-Ingresar a la carpeta del proyecto:
+Clonar el repositorio público e ingresar a la carpeta del proyecto:
 
 ```bash
+git clone https://github.com/CamiloBR17/biblioteca-api.git
 cd biblioteca-api
 ```
 
@@ -490,13 +486,37 @@ Para ejecutarlas:
 4. Ejecutar cada petición mediante Send Request.
 5. Comprobar el código HTTP y el contenido de la respuesta.
 
-Las pruebas deben realizarse en orden y considerando
-el estado actual de la base de datos.
+Para reproducir las pruebas, se recomienda utilizar una base de datos
+nueva y ejecutar las peticiones en el orden indicado. Una clonación
+del repositorio no incluye la base de datos local original.
 
-Los identificadores utilizados en las peticiones
-deben ajustarse a los identificadores generados
-durante cada ejecución. En particular, las pruebas
-10 y 11 utilizan el ID 3 obtenido durante la práctica.
+Si ya existen datos que se desean conservar, se puede utilizar un
+archivo de base de datos nuevo (por ejemplo, `biblioteca_pruebas.db`),
+configurando `DB_FILE` en `.env` y reiniciando el servidor. No es
+necesario eliminar la base de datos original.
+
+Al inicio de `requests.http` se encuentran las siguientes variables:
+
+```http
+@base = http://localhost:3000/api
+@libroId = 1
+@segundoLibroId = 2
+@prestamoId = 1
+```
+
+Estos identificadores son los esperados en una base de datos nueva.
+Comprueba el campo `id` de las respuestas de las peticiones 1, 9 y 14
+y actualiza, respectivamente, `libroId`, `segundoLibroId` y
+`prestamoId` si los valores generados son diferentes.
+
+Ejecuta las peticiones de creación, eliminación y devolución una sola
+vez, salvo cuando se solicite expresamente repetir una operación
+para comprobar un error controlado.
+
+Durante la ejecución original de la práctica, el segundo libro
+utilizado para comprobar la eliminación recibió el ID 3 debido
+al mecanismo de autoincremento de SQLite. La tabla siguiente
+documenta los resultados de aquella ejecución.
 
 ### Resultados de las pruebas
 
@@ -539,8 +559,17 @@ Se utilizaron dos ramas principales:
 - feature/prestamos: rama destinada al desarrollo
   de préstamos, devoluciones y pruebas HTTP.
 
-La integración de la funcionalidad de préstamos
-se realizará mediante un Pull Request en GitHub.
+La funcionalidad de préstamos, devoluciones, pruebas
+y documentación fue integrada correctamente en la
+rama principal main mediante el Pull Request #1.
+
+- [Repositorio del proyecto](https://github.com/CamiloBR17/biblioteca-api)
+- [Pull Request #1](https://github.com/CamiloBR17/biblioteca-api/pull/1)
+
+Se conservaron los nueve commits originales de
+desarrollo mediante un commit de integración,
+obteniendo un historial de diez commits hasta
+el momento de completar el Pull Request.
 
 El archivo .gitignore excluye las dependencias,
 las variables de entorno privadas y los archivos
